@@ -1278,7 +1278,7 @@ function overviewPanel(){
   }).join('');
 
   // 5. 统计真实家具数量（剔除墙体与房间区域组件）
-  const realFurnCount = state.furniture.filter(f => !f.type.startsWith('wall_') && f.type !== 'room_rect').length;
+  const realFurnCount = state.furniture.filter(f => !isStructFurn(f)).length;
 
   return `
   <section><h3>${tr('房间面积','Room Areas')} <small>${tr('点击房间选中编辑','Click to edit room')}</small></h3>
@@ -1345,12 +1345,20 @@ function renderFab(){
   })[b.dataset.a]());
 }
 
+// 结构类组件（墙体 / 门窗 / 房间区域）：在 state.furniture 里，但不属于「家具家电」，清空布置时保留
+function isStructFurn(f){
+  return f.type === 'room_rect' || f.type.startsWith('wall_') || f.type.startsWith('door_') || f.type.startsWith('win_');
+}
+
 function clearLayout(){
-  const n = state.furniture.length;
+  const target = state.furniture.filter(f => !isStructFurn(f));
+  const n = target.length;
   if (!n) return toast(tr('当前没有布置任何家具', 'There is no furniture to clear'));
-  if (!confirm(tr(`确定清空全部 ${n} 件家具 / 家电吗？\n墙体、地面材料和测量线会保留，可点「撤销」恢复。`, `Remove all ${n} furniture / appliance items?\nWalls, flooring and measurements are kept. You can Undo this.`))) return;
-  ui.sel = null; mutate(() => state.furniture = []);
-  toast(tr('已清空布置，可点「撤销」恢复', 'Layout cleared — Undo to restore'));
+  if (!confirm(tr(`确定清空全部 ${n} 件家具 / 家电吗？\n墙体、门窗、房间区域和测量线会保留，可点「撤销」恢复。`, `Remove all ${n} furniture / appliance items?\nWalls, doors/windows, rooms and measurements are kept. You can Undo this.`))) return;
+  const selF = ui.sel?.kind === 'furn' && getF(ui.sel.id);
+  if (selF && !isStructFurn(selF)) ui.sel = null;
+  mutate(() => state.furniture = state.furniture.filter(isStructFurn));
+  toast(tr('已清空家具家电，可点「撤销」恢复', 'Furniture cleared — Undo to restore'));
 }
 
 /* 侧栏开合：which = 'lib' | 'panel' | null，open 不传则切换。
