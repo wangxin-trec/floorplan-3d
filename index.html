@@ -62,6 +62,10 @@ main{position:relative;overflow:hidden;background:var(--paper)}
 #plan.tool-select .room:hover{opacity:.82}
 #plan .furn{cursor:move}
 @media (hover:hover){#plan .furn:hover{filter:drop-shadow(0 0 2px rgba(181,101,58,.7))}}
+#plan .room-region{cursor:move}
+@media (hover:hover){#plan.tool-select .room-region:hover polygon{opacity:.86}}
+#plan [data-rvert]{cursor:pointer}
+#plan [data-redit]{cursor:copy}
 [data-handle]{cursor:pointer}
 [data-handle=size]{cursor:nwse-resize}
 .scalebar{position:absolute;left:14px;bottom:12px;background:rgba(255,253,249,.92);border:1px solid var(--line);
@@ -510,13 +514,12 @@ function defaultFurniture() {
     { id: "fmvhhilzh17", type: "win_bay", name: "飘窗", cx: 8080, cy: 6085, w: 2590, d: 940, rot: 0, color: "#f7fbfd" },
     { id: "fmvhjqwnu1", type: "nightstand", name: "床头柜", cx: 5345, cy: 4605, w: 2100, d: 530, rot: 90, color: "#e8dccb" },
     { id: "fmvhij0vv5", type: "room_rect", name: "厨房区域", cx: 4330, cy: 645, w: 1730, d: 3020, rot: 270, color: "#f2ece2", mat: "tile800" },
-    { id: "fmvhiokzh1", type: "room_rect", name: "过道区域", cx: 3715, cy: 2075, w: 4260, d: 1150, rot: 0, color: "#f2ece2", mat: "tile800" },
-    { id: "fmvhjc9o522", type: "room_rect", name: "卧室区域", cx: 815, cy: 2110, w: 1640, d: 1220, rot: 0, color: "#f2ece2", mat: "tile800" },
-    { id: "fmvhjatnx21", type: "room_rect", name: "卧室区域", cx: 1535, cy: 4240, w: 3140, d: 3050, rot: 0, color: "#f2ece2", mat: "tile800" },
+    { id: "fmvhiokzh1", type: "room_rect", name: "过道区域", cx: 3715, cy: 2075, w: 4260, d: 1150, rot: 0, color: "#f2ece2", mat: "tile800", lampOff: true },
+    { id: "fmvhjatnx21", type: "room_rect", name: "卧室区域", cx: 1535, cy: 3632, w: 3140, d: 4267, rot: 0, color: "#f2ece2", mat: "tile800", pts: [[-1570, -917], [-1560, -2134], [100, -2134], [100, -930], [840, -920], [1570, -917], [1570, 2133], [-1570, 2133]], lampOff: true },
     { id: "fmvhj67xw18", type: "room_rect", name: "卧室区域", cx: 4455, cy: 4185, w: 2700, d: 2950, rot: 0, color: "#f2ece2", mat: "tile800" },
     { id: "fmvhiw1eh5", type: "room_rect", name: "餐厅区域", cx: 7555, cy: 1515, w: 3420, d: 2270, rot: 0, color: "#f2ece2", mat: "tile800" },
     { id: "fmvhim5271", type: "room_rect", name: "入户区域", cx: 6490, cy: -820, w: 1290, d: 2420, rot: 0, color: "#f2ece2", mat: "tile800" },
-    { id: "fmvhhy1zf1", type: "room_rect", name: "客厅区域", cx: 7550, cy: 4140, w: 3460, d: 2980, rot: 0, color: "#f2ece2", mat: "tile800" },
+    { id: "fmvhhy1zf1", type: "room_rect", name: "客厅区域", cx: 7550, cy: 4140, w: 3460, d: 2980, rot: 0, color: "#f2ece2", mat: "tile800", lampOff: false },
     { id: "fmvhi0kfw3", type: "room_rect", name: "卫生间区域", cx: 1397.5, cy: 626.5, w: 2820, d: 1710, rot: 0, color: "#f2ece2", mat: "antislip" },
     { id: "fmvgdrw301", type: "bed", name: "双人床", cx: 990, cy: 4700, w: 1500, d: 2000, rot: -90, color: "#c9d6df" },
     { id: "fmvgdrw303", type: "wardrobe", name: "衣柜", cx: 790, cy: 1762, w: 1600, d: 450, rot: 0, color: "#efe6d8" },
@@ -545,11 +548,11 @@ function defaultFurniture() {
     { id: "fmvged5jc43", type: "fridge", name: "对开门冰箱", cx: 8675, cy: 604, w: 730, d: 430, rot: 0, color: "#c9ced3" },
     { id: "fmvgedq9b44", type: "stove", name: "燃气灶", cx: 3055, cy: 770, w: 540, d: 340, rot: 270, color: "#dcdcdc" },
     { id: "fmvgegict46", type: "armchair", name: "阅读椅", cx: 4540, cy: 3140, w: 430, d: 370, rot: 270, color: "#c9a98a" },
-    { id: "fmvggc3zp1", type: "wardrobe", name: "衣柜", cx: 215, cy: 2630, w: 1280, d: 450, rot: 270, color: "#efe6d8" },
+    { id: "fmvggc3zp1", type: "wardrobe", name: "衣柜", cx: 215, cy: 2630, w: 1280, d: 450, rot: 270, color: "#efe6d8", lampOff: true },
     { id: "fmvghicjx1", type: "cabinet", name: "餐边柜", cx: 7772, cy: 584, w: 850, d: 390, rot: 0, color: "#efe6d8" },
     { id: "fmvghkvjb4", type: "wardrobe", name: "小衣柜", cx: 7012, cy: -820, w: 2410, d: 270, rot: 90, color: "#efe6d8" },
     { id: "fmvghlcj35", type: "wardrobe", name: "衣柜", cx: 7545, cy: 594, w: 1330, d: 410, rot: 0, color: "#efe6d8" },
-    { id: "fmvghyk8y1", type: "island", name: "岛台", cx: 4635, cy: 1215, w: 2420, d: 570, rot: 180, color: "#e9e5de" },
+    { id: "fmvghyk8y1", type: "island", name: "岛台", cx: 4635, cy: 1215, w: 2420, d: 570, rot: 180, color: "#e9e5de", lampOff: true },
     { id: "fmvhh5elj2", type: "wall_e", name: "外墙", cx: 440, cy: -330, w: 910, d: 200, rot: 0, color: "#8f897d" },
     { id: "fmvhh75u03", type: "win_std", name: "标准窗", cx: 1295, cy: -330, w: 800, d: 200, rot: 0, color: "#f7fbfd" },
     { id: "fmvhh7mkv4", type: "wall_e", name: "外墙", cx: 2680, cy: -330, w: 1970, d: 200, rot: 0, color: "#8f897d" },
@@ -558,7 +561,7 @@ function defaultFurniture() {
     { id: "fmvhh8uqw7", type: "wall_e", name: "外墙", cx: 5750, cy: -500, w: 540, d: 200, rot: 270, color: "#8f897d" },
     { id: "fmvhh9nf58", type: "win_std", name: "标准窗", cx: 5750, cy: -1170, w: 800, d: 200, rot: 270, color: "#f7fbfd" },
     { id: "fmvhha8y19", type: "wall_e", name: "外墙", cx: 5750, cy: -1900, w: 660, d: 210, rot: 270, color: "#8f897d" },
-    { id: "fmvhhb5nd10", type: "door_single", name: "平开门", cx: 6310, cy: -2130, w: 910, d: 200, rot: 0, color: "#efe6d8" },
+    { id: "fmvhhb5nd10", type: "door_single", name: "平开门", cx: 6310, cy: -2130, w: 910, d: 200, rot: 0, color: "#efe6d8", lampOff: true },
     { id: "fmvhhbxsy11", type: "wall_e", name: "外墙", cx: 7065, cy: -2130, w: 600, d: 210, rot: 0, color: "#8f897d" },
     { id: "fmvhhdvhn12", type: "wall_e", name: "外墙", cx: 7250, cy: -820, w: 2410, d: 220, rot: 90, color: "#8f897d" },
     { id: "fmvhhehst13", type: "wall_e", name: "外墙", cx: 8400, cy: 290, w: 2080, d: 200, rot: 0, color: "#8f897d" },
@@ -585,10 +588,10 @@ function defaultFurniture() {
     { id: "fmvhj28cc14", type: "wall_e", name: "外墙", cx: 620, cy: 6180, w: 790, d: 200, rot: 90, color: "#8f897d" },
     { id: "fmvhj44fn15", type: "wall_e", name: "外墙", cx: 255, cy: 5690, w: 930, d: 200, rot: 0, color: "#8f897d" },
     { id: "fmvhj79zf19", type: "wall_n", name: "隔墙", cx: 1780, cy: 2700, w: 380, d: 100, rot: 0, color: "#a7a195" },
-    { id: "fmvhj81tg20", type: "door_single", name: "平开门", cx: 2420, cy: 2710, w: 900, d: 200, rot: 0, color: "#efe6d8" },
+    { id: "fmvhj81tg20", type: "door_single", name: "平开门", cx: 2420, cy: 2710, w: 900, d: 200, rot: 180, color: "#efe6d8", lampOff: true, swing: -1, hinge: "L" },
     { id: "fmvhjdhqe23", type: "wall_n", name: "隔墙", cx: 2985, cy: 1550, w: 430, d: 100, rot: 0, color: "#a7a195" },
     { id: "fmvhmsnws1", type: "plant", name: "绿植", cx: 8020, cy: 1400, w: 500, d: 500, rot: 0, color: "#a9c39b" },
-    { id: "fmvhmtgbp2", type: "floorlamp", name: "落地灯", cx: 2790, cy: 5350, w: 450, d: 450, rot: 0, color: "#3d3a34" },
+    { id: "fmvhmtgbp2", type: "floorlamp", name: "落地灯", cx: 2790, cy: 5350, w: 450, d: 450, rot: 0, color: "#3d3a34", lampOff: false },
     { id: "fmvhmujoc3", type: "plant", name: "绿植", cx: 5540, cy: 1220, w: 500, d: 500, rot: 0, color: "#a9c39b" },
     { id: "fmvhmvkzw4", type: "floorlamp", name: "落地灯", cx: 4940, cy: 2880, w: 250, d: 220, rot: 0, color: "#3d3a34" },
     { id: "fmvhukzlz1", type: "plant", name: "绿植", cx: 7720, cy: 3580, w: 270, d: 230, rot: 0, color: "#a9c39b" }
@@ -651,6 +654,68 @@ const perim = poly => poly.reduce((a,p,i) => { const q = poly[(i+1)%poly.length]
 const bbox = poly => { const xs = poly.map(p=>p[0]), ys = poly.map(p=>p[1]); return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]; };
 function aabb(f){ const a = f.rot*Math.PI/180, c = Math.abs(Math.cos(a)), s = Math.abs(Math.sin(a)); return {hw:f.w/2*c + f.d/2*s, hh:f.w/2*s + f.d/2*c}; }
 const fmt = (n, d=2) => n.toFixed(d);
+
+/* ---------- 房间区域（room_rect）：任意多边形支持 ----------
+ * 顶点 pts 存的是相对 (cx, cy) 的局部坐标（mm），渲染时整体 translate(cx cy) rotate(rot)。
+ * 旧数据没有 pts 时按 w/d 矩形自动生成 4 个顶点，行为与原来完全一致。 */
+const roomPts = f => (Array.isArray(f.pts) && f.pts.length >= 3)
+  ? f.pts
+  : [[-f.w/2, -f.d/2], [f.w/2, -f.d/2], [f.w/2, f.d/2], [-f.w/2, f.d/2]];
+const roomArea = f => area(roomPts(f));
+function polyCentroid(P){
+  let a = 0, cx = 0, cy = 0;
+  for (let i = 0; i < P.length; i++){
+    const [x0, y0] = P[i], [x1, y1] = P[(i+1) % P.length], cr = x0*y1 - x1*y0;
+    a += cr; cx += (x0 + x1)*cr; cy += (y0 + y1)*cr;
+  }
+  if (Math.abs(a) < 1){ const [x0, y0, x1, y1] = bbox(P); return [(x0+x1)/2, (y0+y1)/2]; }
+  return [cx/(3*a), cy/(3*a)];
+}
+// 房间局部坐标 ↔ 户型坐标
+function roomLocalToWorld(f, x, y){
+  const a = (f.rot || 0)*Math.PI/180, c = Math.cos(a), s = Math.sin(a);
+  return [f.cx + x*c - y*s, f.cy + x*s + y*c];
+}
+function roomWorldToLocal(f, x, y){
+  const a = (f.rot || 0)*Math.PI/180, c = Math.cos(a), s = Math.sin(a), dx = x - f.cx, dy = y - f.cy;
+  return [dx*c + dy*s, -dx*s + dy*c];
+}
+// 房间文字 / 灯光的位置：多边形取质心，矩形即中心
+function roomAnchor(f){
+  if (!f.pts) return [f.cx, f.cy];
+  const [x, y] = polyCentroid(roomPts(f));
+  return roomLocalToWorld(f, x, y);
+}
+// 顶点改动后：可选去掉重合 / 共线点，并把局部多边形重新居中到包围盒中心，同步 w / d
+function normalizeRoomPoly(f, simplify = true){
+  const P = roomPts(f).map(p => [Math.round(p[0]), Math.round(p[1])]);
+  if (simplify) simplifyPoly(P);
+  const [x0, y0, x1, y1] = bbox(P);
+  const ox = Math.round((x0 + x1)/2), oy = Math.round((y0 + y1)/2);
+  P.forEach(p => { p[0] -= ox; p[1] -= oy; });
+  const [nx, ny] = roomLocalToWorld(f, ox, oy);
+  f.cx = Math.round(nx); f.cy = Math.round(ny);
+  const [a0, b0, a1, b1] = bbox(P);
+  f.w = a1 - a0; f.d = b1 - b0;
+  f.pts = P;
+}
+// 缩放多边形（面板改宽 / 深、拖右下角尺寸手柄时用）
+function scaleRoomPts(f, kx, ky){
+  if (!f.pts) return;
+  f.pts.forEach(p => { p[0] = Math.round(p[0]*kx); p[1] = Math.round(p[1]*ky); });
+}
+// 离给定户型坐标最近的一条边（双击边线添加顶点用）
+function nearestRoomEdge(f, x, y){
+  const [lx, ly] = roomWorldToLocal(f, x, y), P = roomPts(f);
+  let best = null;
+  for (let i = 0; i < P.length; i++){
+    const A = P[i], B = P[(i+1) % P.length], vx = B[0]-A[0], vy = B[1]-A[1], L2 = vx*vx + vy*vy || 1;
+    const t = Math.max(0, Math.min(1, ((lx-A[0])*vx + (ly-A[1])*vy) / L2));
+    const px = A[0] + vx*t, py = A[1] + vy*t, d = Math.hypot(lx-px, ly-py);
+    if (!best || d < best.d) best = { i, t, d, x: Math.round(px/10)*10, y: Math.round(py/10)*10 };
+  }
+  return best;
+}
 const norm = a => ((Math.round(a) % 360) + 360) % 360;
 function snapRects(skip){ return WALLS.filter((w,i) => i !== skip && !state.demolished.includes('w'+i)).concat(WINS); }
 
@@ -689,7 +754,7 @@ const ln = (x1,y1,x2,y2,ex='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${
 const pa = (d,f='none',ex='') => `<path d="${d}" fill="${f}" ${ST} ${ex}/>`;
 const DASH = 'stroke-dasharray="4 3"';
 
-function furnSVG(t,w,d,c){
+function furnSVG(t,w,d,c,f){
   const x = -w/2, y = -d/2, m = Math.min(w,d);
   switch (t){
     case 'wall_b':
@@ -712,6 +777,18 @@ function furnSVG(t,w,d,c){
       s += rc(-w/2 + 20, -d/2 + 20, w - 40, d - 40, '#f7fbfd', 'stroke-dasharray="3 3"');
       s += ln(-w/2, 0, w/2, 0, WS);
       return s;
+    }
+    case 'door_single': {
+      // 门洞；实际放置的门再画合页点 + 90° 开启弧线（方向与 3D 一致，A 面 = 本地 +Y）
+      const s0 = rc(x, y, w, d, c);
+      if (!f) return s0;
+      const hingeR = f.hinge === 'R', sw = f.swing === -1 ? -1 : 1, lw = Math.max(60, w - 80);
+      const hx = hingeR ? w/2 - 40 : -w/2 + 40, fx = hingeR ? hx - lw : hx + lw, oy = sw * lw;
+      const sweep = (hingeR ? -sw : sw) > 0 ? 1 : 0;
+      return s0
+        + `<path d="M${fx} 0A${lw} ${lw} 0 0 ${sweep} ${hx} ${oy}" fill="none" stroke="#6b4f3a" stroke-width="1.2" vector-effect="non-scaling-stroke" stroke-dasharray="6 4" pointer-events="none"/>`
+        + `<line x1="${hx}" y1="0" x2="${hx}" y2="${oy}" stroke="#6b4f3a" stroke-width="3" vector-effect="non-scaling-stroke" pointer-events="none"/>`
+        + `<circle cx="${hx}" cy="0" r="22" fill="#6b4f3a" stroke="#3d3a34" stroke-width="1" vector-effect="non-scaling-stroke" pointer-events="none"/>`;
     }
     case 'room_rect': {
       // 绘制带虚线边框与房间名的区域图例
@@ -847,15 +924,12 @@ function renderRooms() {
     const fillAttr = f.mat ? `url(#m-${matKey})` : (f.color || '#f2ece2');
     return `
       <g class="room-region" data-fid="${f.id}">
-        <rect 
-          transform="translate(${f.cx} ${f.cy}) rotate(${f.rot || 0})" 
-          x="${-f.w / 2}" 
-          y="${-f.d / 2}" 
-          width="${f.w}" 
-          height="${f.d}" 
-          fill="${fillAttr}" 
+        <polygon
+          transform="translate(${f.cx} ${f.cy}) rotate(${f.rot || 0})"
+          points="${roomPts(f).map(p => p.join(',')).join(' ')}"
+          fill="${fillAttr}"
           stroke="none"
-          pointer-events="all" 
+          pointer-events="all"
         />
       </g>
     `;
@@ -877,12 +951,14 @@ function renderLabels(){
   const halo = 'stroke="#fbf9f4" stroke-width="35" paint-order="stroke" stroke-linejoin="round"';
 
   g.innerHTML = roomItems.map(f => {
-    const areaVal = fmt((f.w * f.d) / 1e6);
+    const areaVal = fmt(roomArea(f));
     // 根据房间大小自适应字号
     const fs = Math.max(120, Math.min(200, Math.min(f.w, f.d) * 0.16));
     const subFs = Math.round(fs * 0.72);
+    // 多边形房间文字放在质心，矩形即中心
+    const [ax, ay] = roomAnchor(f);
     return `
-      <g transform="translate(${f.cx} ${f.cy})">
+      <g transform="translate(${ax} ${ay})">
         <text x="0" y="${-subFs * 0.35}" font-size="${fs}" font-weight="600" text-anchor="middle" dominant-baseline="central" fill="#2b2824" ${halo}>${esc(nm(f.name))}</text>
         <text x="0" y="${fs * 0.85}" font-size="${subFs}" font-weight="500" text-anchor="middle" dominant-baseline="central" fill="#7d7366" ${halo}>${areaVal} m²</text>
       </g>
@@ -917,7 +993,7 @@ function renderFurn() {
     const label = Math.min(f.w, f.d) >= 380 && (!window.NOLABEL || !NOLABEL.includes(f.type))
       ? `<text transform="rotate(${-f.rot})" font-size="${fs}" text-anchor="middle" dominant-baseline="central" fill="#4a443c" opacity=".8" pointer-events="none">${f.name || ''}</text>` 
       : '';
-    return `<g class="furn" data-fid="${f.id}" transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">${furnSVG(f.type, f.w, f.d, f.color)}${label}</g>`;
+    return `<g class="furn" data-fid="${f.id}" transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">${furnSVG(f.type, f.w, f.d, f.color, f)}${label}</g>`;
   }).join('');
 }
 
@@ -1068,16 +1144,44 @@ function renderSel(){
       // 触屏上手柄更大、离家具更远，并各带一圈透明的大热区
       const p = 5*k, A = 'stroke="#b5653a" vector-effect="non-scaling-stroke"', hs = COARSE ? 1.7 : 1, ro = (COARSE ? 40 : 26)*k, hit = (COARSE ? 24 : 11)*k;
       const sx = f.w/2+p, sy = f.d/2+p;
-      s += `<g transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">
-        <rect x="${-f.w/2-p}" y="${-f.d/2-p}" width="${f.w+2*p}" height="${f.d+2*p}" fill="none" ${A} stroke-width="1.5" stroke-dasharray="5 3" pointer-events="none"/>
-        <line x1="0" y1="${-f.d/2-p}" x2="0" y2="${-f.d/2-ro}" ${A} stroke-width="1" pointer-events="none"/>
+      const rotLine = `<line x1="0" y1="${-f.d/2-p}" x2="0" y2="${-f.d/2-ro}" ${A} stroke-width="1" pointer-events="none"/>
         <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${hit}" fill="transparent"/>
-        <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${6*hs*k}" fill="#fff" ${A} stroke-width="1.5"><title>${tr('拖动旋转（Shift 自由角度）','Drag to rotate (Shift for free angle)')}</title></circle>
+        <circle data-handle="rot" cx="0" cy="${-f.d/2-ro}" r="${6*hs*k}" fill="#fff" ${A} stroke-width="1.5"><title>${tr('拖动旋转（Shift 自由角度）','Drag to rotate (Shift for free angle)')}</title></circle>`;
+      if (f.type === 'room_rect'){
+        // 房间区域：任意多边形顶点编辑
+        const P = roomPts(f), ptsAttr = P.map(q => q.join(',')).join(' ');
+        let inner = `<polygon points="${ptsAttr}" fill="none" ${A} stroke-width="1.5" stroke-dasharray="5 3" pointer-events="none"/>${rotLine}`;
+        if (ui.tool === 'select'){
+          // 边中点 “+” 手柄：拖动即在该边新增一个顶点
+          P.forEach((a, i) => {
+            const b = P[(i+1) % P.length];
+            if (Math.hypot(b[0]-a[0], b[1]-a[1]) < 160) return;   // 太短的边不放手柄
+            const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2, r = 4.5*hs*k, mhit = (COARSE ? 18 : 9)*k;
+            inner += `<g data-redit="${i}" style="cursor:copy"><circle cx="${mx}" cy="${my}" r="${mhit}" fill="transparent"/>
+              <circle cx="${mx}" cy="${my}" r="${r}" fill="#fff" ${A} stroke-width="1.2"/>
+              <path d="M${mx-r*.55} ${my}H${mx+r*.55}M${mx} ${my-r*.55}V${my+r*.55}" stroke="#b5653a" stroke-width="1.2" vector-effect="non-scaling-stroke" fill="none" pointer-events="none"/>
+              <title>${tr('拖动新增顶点','Drag to add a point')}</title></g>`;
+          });
+          // 顶点手柄：拖动改形状，双击 / 右键删除
+          P.forEach(([x, y], i) => {
+            const r = 4.5*hs*k;
+            inner += `<g data-rvert="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${hit}" fill="transparent"/>
+              <rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#fff" ${A} stroke-width="1.5"><title>${tr('拖动顶点改形状（双击删除）','Drag to reshape (double-click to delete)')}</title></rect></g>`;
+          });
+        }
+        s += `<g transform="translate(${f.cx} ${f.cy}) rotate(${f.rot || 0})">${inner}</g>`;
+        const {hh} = aabb(f);
+        s += `<text x="${f.cx}" y="${f.cy+hh+24*k}" font-size="${12*k}" text-anchor="middle" fill="#b5653a" font-weight="600" pointer-events="none"
+          stroke="#fff" stroke-width="${3*k}" paint-order="stroke">${fmt(roomArea(f))} m² · ${tr(`${P.length} 个顶点`, `${P.length} points`)}</text>`;
+      } else {
+        s += `<g transform="translate(${f.cx} ${f.cy}) rotate(${f.rot})">
+        <rect x="${-f.w/2-p}" y="${-f.d/2-p}" width="${f.w+2*p}" height="${f.d+2*p}" fill="none" ${A} stroke-width="1.5" stroke-dasharray="5 3" pointer-events="none"/>${rotLine}
         <circle data-handle="size" cx="${sx}" cy="${sy}" r="${hit}" fill="transparent"/>
         <rect data-handle="size" x="${sx-5*hs*k}" y="${sy-5*hs*k}" width="${10*hs*k}" height="${10*hs*k}" fill="#b5653a"><title>${tr('拖动调整尺寸','Drag to resize')}</title></rect></g>`;
-      const {hh} = aabb(f);
-      s += `<text x="${f.cx}" y="${f.cy+hh+24*k}" font-size="${12*k}" text-anchor="middle" fill="#b5653a" font-weight="600" pointer-events="none"
-        stroke="#fff" stroke-width="${3*k}" paint-order="stroke">${f.w} × ${f.d}</text>`;
+        const {hh} = aabb(f);
+        s += `<text x="${f.cx}" y="${f.cy+hh+24*k}" font-size="${12*k}" text-anchor="middle" fill="#b5653a" font-weight="600" pointer-events="none"
+          stroke="#fff" stroke-width="${3*k}" paint-order="stroke">${f.w} × ${f.d}</text>`;
+      }
     }
   } else if (ui.sel?.kind === 'room'){
     const r = ROOMS.find(r => r.id === ui.sel.id);
@@ -1115,7 +1219,7 @@ function calculateTotalArea() {
   // 统计所有摆放在图上的房间区域面积总和 (单位: ㎡)
   return state.furniture
     .filter(f => f.type === 'room_rect')
-    .reduce((sum, f) => sum + (f.w * f.d / 1e6), 0);
+    .reduce((sum, f) => sum + roomArea(f), 0);
 }
 
 function updateHeader(){
@@ -1142,7 +1246,7 @@ function overviewPanel(){
 
   // 2. 渲染房间列表行（计算长×宽面积：w * d / 1e6）
   const rows = roomItems.map(f => {
-    const areaVal = (f.w * f.d) / 1e6;
+    const areaVal = roomArea(f);
     const matKey = f.mat || 'tile800'; // 默认材质，如无则用 800 地砖
     const matInfo = MATS[matKey] || MATS.tile800;
     return `<tr class="click" data-fid="${f.id}">
@@ -1152,13 +1256,13 @@ function overviewPanel(){
   }).join('');
 
   // 3. 计算套内总使用面积
-  const tot = roomItems.reduce((a, f) => a + (f.w * f.d) / 1e6, 0);
+  const tot = roomItems.reduce((a, f) => a + roomArea(f), 0);
 
   // 4. 按地面材质汇总面积与材料估算
   const byMat = {};
   roomItems.forEach(f => {
     const m = f.mat || 'tile800';
-    byMat[m] = (byMat[m] || 0) + (f.w * f.d) / 1e6;
+    byMat[m] = (byMat[m] || 0) + roomArea(f);
   });
 
   let cost = 0;
@@ -1358,6 +1462,24 @@ function roomMatOptions(f) {
   </section>`;
 }
 
+// 平开门的开启方向控件：合页 左/右 + 开启侧（推 ↔ 拉）
+function doorSwingOptions(f) {
+  if (f.type !== 'door_single') return '';
+  const hinge = f.hinge === 'R' ? 'R' : 'L', sw = f.swing === -1 ? -1 : 1;
+  return `<section>
+    <h3>${tr('开启方向（推 / 拉）', 'Door Swing (Push / Pull)')}</h3>
+    <div class="actions">
+      <button class="btn ${hinge === 'L' ? 'on' : ''}" data-hinge="L">${tr('合页 左', 'Hinge left')}</button>
+      <button class="btn ${hinge === 'R' ? 'on' : ''}" data-hinge="R">${tr('合页 右', 'Hinge right')}</button>
+    </div>
+    <div class="actions" style="margin-top:6px">
+      <button class="btn ${sw === 1 ? 'on' : ''}" data-swing="1">${tr('开启侧 A', 'Swing side A')}</button>
+      <button class="btn ${sw === -1 ? 'on' : ''}" data-swing="-1">${tr('开启侧 B', 'Swing side B')}</button>
+    </div>
+    <div class="muted" style="font-size:12px;margin-top:8px">${tr('“推 / 拉”即门扇开向墙体的哪一面：A 面是默认一侧（门未旋转时平面图下方），B 面是反面。切换后平面图上的开启弧线与 3D 开门方向同步变化；合页左 / 右与推 / 拉可自由组合。', '"Push / pull" is which face of the wall the leaf swings to: side A is the default (below the door in the 2D plan when unrotated), side B is the opposite. The 2D swing arc and the 3D swing update together; hinge left / right and push / pull combine freely.')}</div>
+  </section>`;
+}
+
 function furnPanel(f){
   return `<section><h3>${tr('家具属性','Furniture')}</h3>
     <div class="form">
@@ -1369,22 +1491,26 @@ function furnPanel(f){
       <label>${tr('旋转','Rotation')} (°)<input type="number" id="fR" value="${f.rot}" step="15"></label>
       <label>${tr('颜色','Color')}<input type="color" id="fC" value="${f.color}"></label>
     </div>
-    <div class="muted" style="margin-top:8px">${tr('占地面积','Footprint')} ${fmt(f.w*f.d/1e6)} m²</div>
+    <div class="muted" style="margin-top:8px">${tr('占地面积','Footprint')} ${fmt(f.type === 'room_rect' ? roomArea(f) : f.w*f.d/1e6)} m²${f.type === 'room_rect' ? ` · ${tr(`${roomPts(f).length} 个顶点`, `${roomPts(f).length} points`)}` : ''}</div>
     <div class="actions">
       <button class="btn" id="aRot">${tr('旋转 90°','Rotate 90°')}</button><button class="btn" id="aDup">${tr('复制','Duplicate')}</button>
       <button class="btn" id="aTop">${tr('置于顶层','Bring to front')}</button><button class="btn" id="aBot">${tr('置于底层','Send to back')}</button>
       <button class="btn danger" id="aDel">${tr('删除','Delete')}</button><button class="btn" id="back">${tr('← 返回','← Back')}</button>
     </div></section>
-  <section class="muted" style="font-size:12px">${tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>;
+  <section class="muted" style="font-size:12px">${f.type === 'room_rect'
+    ? tr('拖动区域移动；拖动白色方块顶点改形状；拖动边上的 “+” 圆点新增顶点；双击 / 右键顶点删除；双击区域边线在该处添加顶点；顶部圆点旋转。', 'Drag to move; drag the white square vertices to reshape; drag the "+" dot on an edge to add a vertex; double-click / right-click a vertex to delete it; double-click an edge to add a point there; the top dot rotates.')
+    : tr('拖动家具移动；拖动上方圆点旋转；拖动右下角方块调整尺寸。开启「贴墙吸附」后靠近墙面会自动贴齐。', 'Drag to move; drag the top dot to rotate; drag the bottom-right square to resize. With "Wall snap" on, items snap flush to nearby walls.')}</section>;
   ${/* ★ 在这里插入新方法，如果是房间组件，就会在这里渲染地面材质按钮 */''}
-  ${roomMatOptions(f)}`;
+  ${roomMatOptions(f)}
+  ${doorSwingOptions(f)}`;
 }
 function bindFurnPanel(f){
   const upd = (fn) => mutate(() => { const g = getF(f.id); if (g) fn(g); });
   const num = (id, fn) => $(id).onchange = e => { const v = parseFloat(e.target.value); if (!isNaN(v)) upd(g => fn(g, v)); };
   $('#fName').onchange = e => upd(g => g.name = e.target.value.trim() || g.name);
-  num('#fW', (g,v) => g.w = Math.max(50, Math.round(v)));
-  num('#fD', (g,v) => g.d = Math.max(50, Math.round(v)));
+  // 多边形房间改宽 / 深时等比缩放全部顶点
+  num('#fW', (g,v) => { const nw = Math.max(50, Math.round(v)); if (g.pts) scaleRoomPts(g, nw / g.w, 1); g.w = nw; });
+  num('#fD', (g,v) => { const nd = Math.max(50, Math.round(v)); if (g.pts) scaleRoomPts(g, 1, nd / g.d); g.d = nd; });
   num('#fX', (g,v) => g.cx = v); num('#fY', (g,v) => g.cy = v); num('#fR', (g,v) => g.rot = norm(v));
   $('#fC').onchange = e => upd(g => g.color = e.target.value);
   $('#aRot').onclick = () => rotateSel(90);
@@ -1402,15 +1528,34 @@ function bindFurnPanel(f){
       });
     };
   });
+  // 平开门：合页 左 / 右 与 开启侧（推 ↔ 拉）切换
+  document.querySelectorAll('#panel [data-hinge]').forEach(btn => btn.onclick = () => upd(g => g.hinge = btn.dataset.hinge));
+  document.querySelectorAll('#panel [data-swing]').forEach(btn => btn.onclick = () => upd(g => g.swing = +btn.dataset.swing));
 }
 
 /* ======================= 操作 ======================= */
 function select(sel){ ui.sel = sel; renderSel(); renderPanel(); }
 function rotateSel(d){ if (ui.sel?.kind==='furn') mutate(() => { const f = getF(ui.sel.id); f.rot = norm(f.rot + d); }); }
+// 房间区域多边形：在离 (x, y) 最近的边线上插入一个顶点
+function addRoomVertAt(id, x, y){
+  const f = getF(id); if (!f) return;
+  const ne = nearestRoomEdge(f, x, y);
+  if (!ne || ne.t < .1 || ne.t > .9) return toast(tr('双击区域边线添加顶点', 'Double-click an edge to add a point'));
+  mutate(() => { const g = getF(id); g.pts = roomPts(g).map(q => q.slice()); g.pts.splice(ne.i + 1, 0, [ne.x, ne.y]); normalizeRoomPoly(g, false); });
+  toast(tr('已添加顶点，拖动可调整形状', 'Point added — drag it to reshape'));
+}
+// 房间区域多边形：删除第 i 个顶点（至少保留 3 个）
+function deleteRoomVert(id, i){
+  const f = getF(id); if (!f) return;
+  if (roomPts(f).length <= 3) return toast(tr('至少保留 3 个顶点', 'Keep at least 3 points'));
+  mutate(() => { const g = getF(id); g.pts = roomPts(g).map(q => q.slice()); g.pts.splice(i, 1); normalizeRoomPoly(g); });
+  toast(tr('已删除顶点', 'Vertex removed'));
+}
 function deleteSel(){ if (ui.sel?.kind==='room') return deleteRoom(ui.sel.id); if (ui.sel?.kind==='furn'){ const id = ui.sel.id; ui.sel = null; mutate(() => state.furniture = state.furniture.filter(f => f.id !== id)); } }
 function duplicateSel(){
   if (ui.sel?.kind !== 'furn') return;
   const f = getF(ui.sel.id), n = {...f, id:uid(), cx:f.cx+200, cy:f.cy+200};
+  if (f.pts) n.pts = f.pts.map(p => p.slice());   // 顶点数组深拷贝，避免与原区域共享引用
   ui.sel = {kind:'furn', id:n.id}; mutate(() => state.furniture.push(n));
 }
 // 新放下的家具若压在墙 / 窗上，沿穿透较浅的方向推出来，刚好贴墙
@@ -1532,7 +1677,7 @@ function snapPoint(p, shift, skip){
 }
 
 /* ======================= 指针交互 ======================= */
-let drag = null, pinch = null;
+let drag = null, pinch = null, lastSelT = 0;   // lastSelT：刚点选房间区域的时刻（避免双击角落时误删顶点）
 const touches = new Map();                     // 当前按在平面图上的手指
 const svgXY = (x, y) => { const r = svg.getBoundingClientRect(); return [x - r.left, y - r.top]; };
 function pinchInfo(){
@@ -1565,6 +1710,19 @@ function endDrag(cancel){
   if (d.kind === 'wallEnd'){
     if (cancel && d.moved){ state = JSON.parse(d.before); applyLayout(state.layout); renderAll(); return; }
     if (d.moved){ const w = WALLS[d.i]; commit(d.before); renderAll(); toast(tr(`墙长 ${Math.max(w[2]-w[0], w[3]-w[1])} mm`, `Wall length ${Math.max(w[2]-w[0], w[3]-w[1])} mm`)); }
+    return;
+  }
+  if (d.kind === 'roomVert'){
+    if (cancel){ if (d.moved || d.inserted){ state = JSON.parse(d.before); renderAll(); } return; }
+    const f = getF(d.id);
+    if (d.moved && f){
+      normalizeRoomPoly(f);
+      if (roomArea(f) < 0.005){ state = JSON.parse(d.before); renderAll(); toast(tr('区域太小，已撤销', 'Region too small — reverted')); return; }
+      commit(d.before); renderAll();
+      toast(tr(`房间面积 ${fmt(roomArea(getF(d.id)))} m²`, `Room area ${fmt(roomArea(getF(d.id)))} m²`));
+    } else if (d.inserted){
+      commit(d.before); renderAll(); toast(tr('已新增顶点，拖动可调整形状', 'Point added — drag it to reshape'));
+    }
     return;
   }
   if (d.moved){ commit(d.before); renderAll(); }
@@ -1608,12 +1766,32 @@ svg.addEventListener('pointerdown', e => {
     drag = {kind:'roomEdge', id:ui.sel.id, i:+re.dataset.redge, sx:e.clientX, sy:e.clientY, before:snap(), moved:false};
     svg.setPointerCapture(e.pointerId); return;
   }
+  // 房间区域多边形编辑：顶点手柄（拖动改形状）、边中点 “+” 手柄（拖动新增顶点）
+  const rv = ui.tool === 'select' && ui.sel?.kind === 'furn' && t.closest('[data-rvert]');
+  if (rv){
+    drag = {kind:'roomVert', id:ui.sel.id, i:+rv.dataset.rvert, sx:e.clientX, sy:e.clientY, before:snap(), moved:false};
+    svg.setPointerCapture(e.pointerId); return;
+  }
+  const rm = ui.tool === 'select' && ui.sel?.kind === 'furn' && t.closest('[data-redit]');
+  if (rm){
+    const f = getF(ui.sel.id);
+    if (f){
+      const P = roomPts(f), i = +rm.dataset.redit, a = P[i], b = P[(i+1) % P.length];
+      const before = snap();
+      f.pts = P.map(q => q.slice());
+      f.pts.splice(i + 1, 0, [Math.round((a[0]+b[0])/20)*10, Math.round((a[1]+b[1])/20)*10]);
+      const [x0, y0, x1, y1] = bbox(f.pts); f.w = x1 - x0; f.d = y1 - y0;
+      drag = {kind:'roomVert', id:f.id, i:i + 1, sx:e.clientX, sy:e.clientY, before, moved:false, inserted:true};
+      renderSel();
+      svg.setPointerCapture(e.pointerId); return;
+    }
+  }
   const h = t.closest('[data-handle]');
   if (h && ui.sel?.kind === 'furn'){
     drag = {kind:h.dataset.handle, id:ui.sel.id, sx:e.clientX, sy:e.clientY, before:snap(), moved:false};
   } else if (ui.tool === 'select' && t.closest('[data-fid]')){
     const f = getF(t.closest('[data-fid]').dataset.fid);
-    if (ui.sel?.id !== f.id) select({kind:'furn', id:f.id});
+    if (ui.sel?.id !== f.id){ select({kind:'furn', id:f.id}); lastSelT = performance.now(); }
     drag = {kind:'move', id:f.id, sx:e.clientX, sy:e.clientY, ox:p.x-f.cx, oy:p.y-f.cy, before:snap(), moved:false};
   } else {
     const room = t.closest('[data-room]');
@@ -1665,6 +1843,22 @@ svg.addEventListener('pointermove', e => {
     drag.moved = true; svg.classList.add('panning');
     view.x0 = drag.x0 - (e.clientX-drag.sx)/view.s; view.y0 = drag.y0 - (e.clientY-drag.sy)/view.s; applyView(); return;
   }
+  if (drag.kind === 'roomVert'){
+    const f = getF(drag.id); if (!f) return;
+    if (!drag.moved && !far) return;
+    drag.moved = true;
+    const P = f.pts || (f.pts = roomPts(f).map(q => q.slice()));
+    const q = snapPoint(p, false);
+    const [lx0, ly0] = roomWorldToLocal(f, q.x, q.y);
+    let lx = Math.round(lx0/10)*10, ly = Math.round(ly0/10)*10;
+    if (e.shiftKey){                           // Shift：与相邻顶点保持水平 / 垂直对齐
+      const n = P.length, pv = P[(drag.i - 1 + n) % n];
+      if (Math.abs(lx - pv[0]) > Math.abs(ly - pv[1])) lx = pv[0]; else ly = pv[1];
+    }
+    P[drag.i] = [lx, ly];
+    const [x0, y0, x1, y1] = bbox(P); f.w = x1 - x0; f.d = y1 - y0;
+    renderRooms(); renderLabels(); renderSel(); updateHeader(); return;
+  }
   const f = getF(drag.id); if (!f) return;
   if (!drag.moved && !far) return;             // 轻点家具不应让它抖动一下
   drag.moved = true;
@@ -1679,9 +1873,12 @@ svg.addEventListener('pointermove', e => {
     const ax = -f.w/2, ay = -f.d/2;
     const nw = Math.max(100, Math.round((lx-ax)/10)*10), nd = Math.max(100, Math.round((ly-ay)/10)*10);
     const mx = ax + nw/2, my = ay + nd/2;
+    if (f.pts) scaleRoomPts(f, nw/f.w, nd/f.d);
     f.cx += mx*c - my*s; f.cy += mx*s + my*c; f.w = nw; f.d = nd;
   }
-  renderFurn(); renderSel();
+  renderFurn();
+  if (f.type === 'room_rect'){ renderRooms(); renderLabels(); updateHeader(); }
+  renderSel();
 });
 
 function onPointerEnd(e){
@@ -1699,8 +1896,28 @@ svg.addEventListener('wheel', e => {
   const r = svg.getBoundingClientRect();
   zoomAt(view.s*Math.exp(-e.deltaY*(e.ctrlKey ? .01 : .0015)), e.clientX-r.left, e.clientY-r.top);
 }, {passive:false});
-svg.addEventListener('dblclick', e => { if (ui.tool==='select' && e.target.closest('[data-fid]')) rotateSel(90); });
-svg.addEventListener('contextmenu', e => { if (ui.tool==='measure' || drawsWall()){ e.preventDefault(); ui.mA = null; renderMeasure(); } });
+svg.addEventListener('dblclick', e => {
+  if (ui.tool !== 'select') return;
+  const vh = e.target.closest && e.target.closest('[data-rvert]');
+  if (vh && ui.sel?.kind === 'furn'){
+    if (performance.now() - lastSelT > 500) deleteRoomVert(ui.sel.id, +vh.dataset.rvert);
+    return;
+  }
+  const el = e.target.closest && e.target.closest('[data-fid]');
+  if (!el) return;
+  const f = getF(el.dataset.fid);
+  if (f && f.type === 'room_rect'){                 // 双击房间区域：在最近的边线上添加顶点
+    if (ui.sel?.id !== f.id) select({kind:'furn', id:f.id});
+    const p = toMM(e); addRoomVertAt(f.id, p.x, p.y);
+    return;
+  }
+  rotateSel(90);
+});
+svg.addEventListener('contextmenu', e => {
+  if (ui.tool==='measure' || drawsWall()){ e.preventDefault(); ui.mA = null; renderMeasure(); return; }
+  const vh = e.target.closest && e.target.closest('[data-rvert]');
+  if (ui.tool === 'select' && vh && ui.sel?.kind === 'furn'){ e.preventDefault(); deleteRoomVert(ui.sel.id, +vh.dataset.rvert); }
+});
 
 
 /* ======================= 键盘 ======================= */
@@ -2335,7 +2552,7 @@ function buildFurniture(f){
       const lLever = box(0.012, 0.08, 0.01, cm, lHandleX, lHandleY, -sfd/2 - 0.014);
       leftPivot.add(lBase, lLever);
 
-      const leftDoorData = { pivot: leftPivot, isSlide: true, x0: leftClosedX, x1: leftOpenX, cur: leftClosedX, open: false };
+      const leftDoorData = { pivot: leftPivot, isSlide: true, x0: leftClosedX, x1: leftOpenX, cur: leftClosedX, open: false, len: sashW, mid: true };
       leftPivot.userData.door = leftDoorData; leftPivot.userData.fid = f.id;
       leftPivot.traverse(child => { child.userData.door = leftDoorData; child.userData.fid = f.id; });
       g.add(leftPivot); doors.push(leftDoorData);
@@ -2362,7 +2579,7 @@ function buildFurniture(f){
       const rLever = box(0.012, 0.08, 0.01, cm, rHandleX, rHandleY, -sfd/2 - 0.014);
       rightPivot.add(rBase, rLever);
 
-      const rightDoorData = { pivot: rightPivot, isSlide: true, x0: rightClosedX, x1: rightOpenX, cur: rightClosedX, open: false };
+      const rightDoorData = { pivot: rightPivot, isSlide: true, x0: rightClosedX, x1: rightOpenX, cur: rightClosedX, open: false, len: sashW, mid: true };
       rightPivot.userData.door = rightDoorData; rightPivot.userData.fid = f.id;
       rightPivot.traverse(child => { child.userData.door = rightDoorData; child.userData.fid = f.id; });
       g.add(rightPivot); doors.push(rightDoorData);
@@ -2418,7 +2635,7 @@ function buildFurniture(f){
       const lLever = box(0.012, 0.075, 0.01, cm, lHandleX, lHandleY - 0.03, -sft/2 - 0.018);
       leftPivot.add(lBase, lLever);
 
-      const leftDoorData = { pivot: leftPivot, a0: 0, a1: Math.PI * 0.35, cur: 0, open: false };
+      const leftDoorData = { pivot: leftPivot, a0: 0, a1: Math.PI * 0.35, cur: 0, open: false, len: sashW };
       leftPivot.userData.door = leftDoorData; leftPivot.userData.fid = f.id;
       leftPivot.traverse(child => { child.userData.door = leftDoorData; child.userData.fid = f.id; });
       g.add(leftPivot); doors.push(leftDoorData);
@@ -2441,7 +2658,7 @@ function buildFurniture(f){
       const rLever = box(0.012, 0.075, 0.01, cm, rHandleX, rHandleY - 0.03, -sft/2 - 0.018);
       rightPivot.add(rBase, rLever);
 
-      const rightDoorData = { pivot: rightPivot, a0: 0, a1: -Math.PI * 0.35, cur: 0, open: false };
+      const rightDoorData = { pivot: rightPivot, a0: 0, a1: -Math.PI * 0.35, cur: 0, open: false, len: sashW };
       rightPivot.userData.door = rightDoorData; rightPivot.userData.fid = f.id;
       rightPivot.traverse(child => { child.userData.door = rightDoorData; child.userData.fid = f.id; });
       g.add(rightPivot); doors.push(rightDoorData);
@@ -2472,13 +2689,15 @@ function buildFurniture(f){
       const frameMat = mat('#4a3627', {roughness: 0.5});
       const cm = chrome();
 
+      // 开启方向：合页左 / 右（f.hinge）+ 开启侧推 / 拉（f.swing: 1 = A 面，-1 = B 面），默认与旧版一致
+      const hingeR = f.hinge === 'R', sw = f.swing === -1 ? -1 : 1, baseRot = hingeR ? Math.PI : 0;
       // ドア枠の厚みも接続壁の厚み（wallDepth）に合わせてツライチにする
       g.add(box(.04, h, wallDepth, frameMat, -w/2 + .02, 0, 0));
       g.add(box(.04, h, wallDepth, frameMat, w/2 - .02, 0, 0));
       g.add(box(w, .04, wallDepth, frameMat, 0, h - .02, 0));
 
       const pivot = new THREE.Group();
-      pivot.position.set(-w/2 + .04, 0, 0);
+      pivot.position.set(hingeR ? w/2 - .04 : -w/2 + .04, 0, 0);   // 合页装在所选门套一侧
 
       const leafW = w - .08, leafH = h - .04;
       const leaf = rbox(leafW, leafH, .04, woodDoorMat, leafW/2, .02, 0, .005);
@@ -2493,7 +2712,9 @@ function buildFurniture(f){
         pivot.add(lever);
       });
 
-      const doorData = { pivot: pivot, a0: 0, a1: -Math.PI / 2, cur: f.open ? -Math.PI/2 : 0, open: !!f.open };
+      // hingeR 时 pivot 先整体转 180°，门扇改从右门套向门洞内伸；再按同一个 swing 摆 90°，A/B 面含义不随合页侧变化
+      const a0 = baseRot, a1 = baseRot + (hingeR ? 1 : -1) * sw * Math.PI / 2;
+      const doorData = { pivot: pivot, a0, a1, cur: f.open ? a1 : a0, open: !!f.open, len: leafW };
       pivot.rotation.y = doorData.cur;
       leaf.userData.door = doorData; leaf.userData.fid = f.id;
       g.add(pivot);
@@ -2511,25 +2732,38 @@ function buildFurniture(f){
       const matKey = f.mat || 'tile800';
       const m = floorMat(matKey);
       
-      // 1. 地板
-      const fl = rbox(w, 0.002, d, m, 0, 0.005, 0, 0.005);
-      fl.receiveShadow = true;
-      fl.castShadow = false;
-      g.add(fl);
+      // 1. 地板：多边形区域用 ShapeGeometry 按 pts 生成；旧矩形数据沿用圆角矩形
+      if (Array.isArray(f.pts) && f.pts.length >= 3){
+        const shp = new THREE.Shape();
+        f.pts.forEach(([x, y], i) => shp[i ? 'lineTo' : 'moveTo'](x/1000, -y/1000));
+        const geo = new THREE.ShapeGeometry(shp);
+        geo.rotateX(-Math.PI/2);                    // XY 平面 → 水平面，局部 y(mm) 落到 z 轴
+        const fl = sh(new THREE.Mesh(geo, m));
+        fl.castShadow = false;
+        fl.position.y = 0.006;
+        g.add(fl);
+      } else {
+        const fl = rbox(w, 0.002, d, m, 0, 0.005, 0, 0.005);
+        fl.receiveShadow = true;
+        fl.castShadow = false;
+        g.add(fl);
+      }
 
-      // 2. 吸顶灯模型与光照
+      // 2. 吸顶灯模型与光照（放在多边形质心 / 矩形中心）
+      const [ax, ay] = roomAnchor(f);
+      const lplx = (ax - f.cx)/1000, lplz = (ay - f.cy)/1000;   // 相对组原点的局部偏移（米）
       const ceilH = 2.7;
       const lampMat = mat('#f0f0f0', { roughness: 0.1, metalness: 0.2 });
       const glowMat = new THREE.MeshBasicMaterial({ color: 0xffeabf });
 
-      g.add(cyl(0.25, 0.25, 0.06, lampMat, 0, ceilH - 0.03, 0, 32));
-      g.add(cyl(0.22, 0.22, 0.02, glowMat, 0, ceilH - 0.06, 0, 32));
+      g.add(cyl(0.25, 0.25, 0.06, lampMat, lplx, ceilH - 0.03, lplz, 32));
+      g.add(cyl(0.22, 0.22, 0.02, glowMat, lplx, ceilH - 0.06, lplz, 32));
 
-      const isMainZone = f.name?.includes('客厅') || (f.name?.includes('卧室') && (f.w * f.d) > 6e6);
+      const isMainZone = f.name?.includes('客厅') || (f.name?.includes('卧室') && roomArea(f) > 6);
       if (!f.name?.includes('飘窗')) {
         const initialIntensity = opt.night ? 3.0 : 0;
         const light = new THREE.PointLight(0xffeecc, initialIntensity, 4.5, 1.8);
-        light.position.set(0, ceilH - 0.1, 0);
+        light.position.set(lplx, ceilH - 0.1, lplz);
         light.castShadow = false;
         light.visible = opt.night;
         light.userData.isCeilingLight = true;
@@ -3096,7 +3330,7 @@ function buildArch(){
 
   rooms.forEach(f => {
     // 1. 计算房间名称与面积文本
-    const areaVal = ((f.w * f.d) / 1e6).toFixed(1);
+    const areaVal = roomArea(f).toFixed(1);
     const textStr = `${f.name || '房间'}\n${areaVal} m²`;
 
     // 2. 使用 Canvas 绘制文字贴图（Three.js 最轻量高效的 3D 文字渲染方式）
@@ -3123,7 +3357,8 @@ function buildArch(){
     
     // 将 3D 文字平躺放置在地面上方（高度 y = 0.02m，防止与地砖闪烁）
     plane.rotation.x = -Math.PI / 2;
-    plane.position.set(f.cx / 1000, 0.03, f.cy / 1000);
+    const [alx, aly] = roomAnchor(f);
+    plane.position.set(wx(alx), 0.03, wz(aly));
     plane.renderOrder = 999; // 确保在最上层显示
 
     labelG.add(plane);
@@ -3223,19 +3458,13 @@ function buildLabels(){
   roomItems.forEach(f => {
     const el = document.createElement('div'); 
     el.className = 'rlabel';
-    const areaVal = ((f.w * f.d) / 1e6).toFixed(1);
+    const areaVal = roomArea(f).toFixed(1);
     el.innerHTML = `${esc(nm(f.name))}<small>${areaVal}m²</small>`;
     const o = new CSS2DObject(el);
     const h = (typeof opt !== 'undefined' && opt.cut) ? opt.cut + 0.15 : 2.5;
-    const roomMesh = furnG.children.find(c => c.userData?.fid === f.id);
-    if (roomMesh) {
-      // 直接让标签位置等于 3D 房间 Mesh 的世界坐标，加点高度即可！
-      o.position.copy(roomMesh.position);
-      o.position.y = (typeof opt !== 'undefined' && opt.cut) ? opt.cut + 0.15 : 2.5;
-    } else {
-      // 备用计算
-      o.position.set(f.cx / 1000, h, f.cy / 1000);
-    }
+    // 标签放在房间质心（矩形即中心）正上方
+    const [alx, aly] = roomAnchor(f);
+    o.position.set(wx(alx), h, wz(aly));
     o.visible = labelG.visible; 
     labelG.add(o);
   });
@@ -3243,10 +3472,10 @@ function buildLabels(){
   // 4. 同步更新右侧/UI 的房间列表按钮 (#roomList)
   const roomListEl = $('#roomList');
   if (roomListEl) {
-    const totArea = roomItems.reduce((a, f) => a + (f.w * f.d) / 1e6, 0).toFixed(2);
+    const totArea = roomItems.reduce((a, f) => a + roomArea(f), 0).toFixed(2);
 
     roomListEl.innerHTML = roomItems.map(f => {
-      const a = ((f.w * f.d) / 1e6).toFixed(2);
+      const a = roomArea(f).toFixed(2);
       return `<button data-room="${f.id}"><span>${esc(nm(f.name))}</span><small>${a} m²</small></button>`;
     }).join('') + `<button data-room="__all"><span>${tr('全屋', 'Whole home')}</span><small>${totArea} m²</small></button>`;
 
@@ -3348,11 +3577,10 @@ function flyToRoom(id) {
   const f = (typeof id === 'string') ? getF(id) : id;
   if (!f) return;
 
-  // 2. 将房间中心坐标点与尺寸转换为 3D 米坐标 (m)
-  // 优先匹配已生成的 3D Mesh 世界坐标（避免偏移），备用计算使用 f.cx / 1000
-  const roomMesh = typeof furnG !== 'undefined' ? furnG.children.find(c => c.userData?.fid === f.id) : null;
-  const tx = roomMesh ? roomMesh.position.x : f.cx / 1000;
-  const tz = roomMesh ? roomMesh.position.z : f.cy / 1000;
+  // 2. 将房间质心坐标转换为 3D 世界坐标 (m)（与 buildFurniture 里 g.position 的 wx/wz 保持一致）
+  const [fax, fay] = roomAnchor(f);       // 多边形取质心，矩形即中心
+  const tx = wx(fax);
+  const tz = wz(fay);
   const t = new THREE.Vector3(tx, 0.6, tz);
 
   // 3. 计算房间包围盒最大边长 (mm 转 m)
@@ -3546,10 +3774,15 @@ function setMode(m){
   showLabels(opt.labels && m === 'orbit');
   archUp.traverse(o => { if (o.userData.walkOnly) o.visible = m === 'walk'; });
 }
+const _dp = new THREE.Vector3(), _dd = new THREE.Vector3();
 function blocked(x, z, r = .22){
   for (const [x0, z0, x1, z1] of colliders) if (x > x0 - r && x < x1 + r && z > z0 - r && z < z1 + r) return true;
   for (const d of doors){
-    const a = d.pivot.rotation.y, px = d.pivot.position.x, pz = d.pivot.position.z, ex = px + Math.cos(a)*.9, ez = pz - Math.sin(a)*.9;
+    // 门扇线段换算到世界坐标：pivot 现在按所选合页侧 / 开启角定位，不能再用本地坐标近似
+    d.pivot.updateWorldMatrix(true, false);
+    const p = d.pivot.getWorldPosition(_dp), dir = _dd.set(1, 0, 0).transformDirection(d.pivot.matrixWorld), len = d.len || .9;
+    const s = d.mid ? -len / 2 : 0;
+    const px = p.x + dir.x * s, pz = p.z + dir.z * s, ex = px + dir.x * len, ez = pz + dir.z * len;
     const t = clamp01(((x-px)*(ex-px) + (z-pz)*(ez-pz)) / ((ex-px)**2 + (ez-pz)**2));
     if (Math.hypot(x - (px + t*(ex-px)), z - (pz + t*(ez-pz))) < r*.8) return true;
   }
