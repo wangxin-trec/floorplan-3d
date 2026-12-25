@@ -112,6 +112,16 @@ kbd{font:11px ui-monospace,Menlo,monospace;background:#f2ece2;border:1px solid v
 #toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;
   padding:8px 16px;border-radius:8px;opacity:0;transition:.25s;pointer-events:none;z-index:10}
 #toast.show{opacity:1;transform:translateX(-50%)}
+/* 页内确认框：替代 window.confirm —— 嵌到 Notion 等沙箱 iframe 里时原生模态框会被拦截 */
+#ask{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(36,32,26,.38);z-index:60}
+#ask.show{display:flex}
+#ask .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:min(380px,86vw);
+  box-shadow:0 12px 40px rgba(0,0,0,.24)}
+#ask .msg{white-space:pre-line;line-height:1.6;margin-bottom:14px}
+#ask .row{display:flex;justify-content:flex-end;gap:8px}
+#ask .btn{border:1px solid var(--line);background:#fff;padding:6px 14px;border-radius:8px}
+#ask .btn.primary{border-color:transparent}
+#ask .btn.primary.danger{background:#b3372a;color:#fff}
 /* ---------- 2D / 3D 切换 ---------- */
 .seg{position:relative;padding:3px}
 .seg .btn{position:relative;z-index:1;width:82px;transition:color .45s}
@@ -1350,11 +1360,11 @@ function isStructFurn(f){
   return f.type === 'room_rect' || f.type.startsWith('wall_') || f.type.startsWith('door_') || f.type.startsWith('win_');
 }
 
-function clearLayout(){
+async function clearLayout(){
   const target = state.furniture.filter(f => !isStructFurn(f));
   const n = target.length;
   if (!n) return toast(tr('当前没有布置任何家具', 'There is no furniture to clear'));
-  if (!confirm(tr(`确定清空全部 ${n} 件家具 / 家电吗？\n墙体、门窗、房间区域和测量线会保留，可点「撤销」恢复。`, `Remove all ${n} furniture / appliance items?\nWalls, doors/windows, rooms and measurements are kept. You can Undo this.`))) return;
+  if (!await askConfirm(tr(`确定清空全部 ${n} 件家具 / 家电吗？\n墙体、门窗、房间区域和测量线会保留，可点「撤销」恢复。`, `Remove all ${n} furniture / appliance items?\nWalls, doors/windows, rooms and measurements are kept. You can Undo this.`), { danger: true })) return;
   const selF = ui.sel?.kind === 'furn' && getF(ui.sel.id);
   if (selF && !isStructFurn(selF)) ui.sel = null;
   mutate(() => state.furniture = state.furniture.filter(isStructFurn));
@@ -2047,6 +2057,40 @@ function exportPNG(){
 let toastT;
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 1800); }
 
+/* 页内确认框（Promise<boolean>）：Notion 等沙箱 iframe 里 window.confirm 会被忽略并报
+ * "Ignored call to 'confirm()'. The document is sandboxed..."，所以自己画一个。
+ * opts: { ok, cancel, danger } —— 文案默认跟随当前语言；danger 时确定键用红色。 */
+function askConfirm(msg, opts){
+  const o = Object.assign({ ok: tr('确定', 'OK'), cancel: tr('取消', 'Cancel'), danger: false }, opts);
+  return new Promise(resolve => {
+    let el = document.getElementById('ask');
+    if (!el){
+      el = document.createElement('div'); el.id = 'ask';
+      el.innerHTML = '<div class="card"><div class="msg"></div><div class="row"><button class="btn" data-a="cancel"></button><button class="btn primary" data-a="ok"></button></div></div>';
+      document.body.appendChild(el);
+    }
+    if (el._done) el._done(false);              // 上一个确认框还开着：按「取消」结束它，避免叠加
+    const msgEl = el.querySelector('.msg'), bOk = el.querySelector('[data-a="ok"]'), bNo = el.querySelector('[data-a="cancel"]');
+    msgEl.textContent = msg; bOk.textContent = o.ok; bNo.textContent = o.cancel;
+    bOk.classList.toggle('danger', !!o.danger);
+    const onKey = e => {
+      if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(false); }
+      else if (e.key === 'Enter'){ e.preventDefault(); e.stopPropagation(); close(true); }
+    };
+    const close = v => {
+      el.classList.remove('show'); el._done = null;
+      document.removeEventListener('keydown', onKey, true);
+      resolve(v);
+    };
+    el._done = close;
+    bOk.onclick = () => close(true); bNo.onclick = () => close(false);
+    el.onclick = e => { if (e.target === el) close(false); };
+    document.addEventListener('keydown', onKey, true);
+    el.classList.add('show');
+    bOk.focus();
+  });
+}
+
 /* ======================= 2D / 3D 切换 ======================= */
 let viewMode = '2d', switching = false;
 const is3D = () => viewMode === '3d';
@@ -2139,7 +2183,7 @@ $('#fileIn').onchange = e => {
   });
   e.target.value = '';
 };
-$('#reset').onclick = () => { if (confirm(tr('恢复为默认设计方案？（可撤销）', 'Reset to the default design? (undoable)'))){ const b = snap(); state = defaultState(); ui.sel = null; commit(b); renderAll(); } };
+$('#reset').onclick = async () => { if (await askConfirm(tr('恢复为默认设计方案？（可撤销）', 'Reset to the default design? (undoable)'), { danger: true })){ const b = snap(); state = defaultState(); ui.sel = null; commit(b); renderAll(); } };
 // 横竖屏切换、表头换行等都会改变画布尺寸；尺寸从 0 恢复（如首次布局）时重新适应窗口
 // 其余尺寸变化（收起 / 展开面板等）保持画面中心不动
 let lastW = 0, lastH = 0;
