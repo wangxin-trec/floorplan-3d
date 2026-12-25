@@ -2716,6 +2716,9 @@ function buildFurniture(f){
       const a0 = baseRot, a1 = baseRot + (hingeR ? 1 : -1) * sw * Math.PI / 2;
       const doorData = { pivot: pivot, a0, a1, cur: f.open ? a1 : a0, open: !!f.open, len: leafW };
       pivot.rotation.y = doorData.cur;
+      // pivot 也要登记 userData：buildFurn() 靠 pivot.userData.fid 把旧门记录从 doors 里摘掉，
+      // 否则每次重建都会残留一条冻结在旧姿态的门扇碰撞（漫游时门开了也进不去）
+      pivot.userData.door = doorData; pivot.userData.fid = f.id;
       leaf.userData.door = doorData; leaf.userData.fid = f.id;
       g.add(pivot);
 
@@ -3325,7 +3328,10 @@ const edgeMat = new THREE.LineBasicMaterial({color:0x6f675b}), skirtMat = new TH
 function shapeOf(poly, flip){ const s = new THREE.Shape(); poly.forEach(([x, y], i) => s[i ? 'lineTo' : 'moveTo'](wx(x), flip ? wz(y) : -wz(y))); return s; }
 
 function buildArch(){
-  clearGroup(archFloor); clearGroup(archUp); lampG.clear(); window.doors = doors; doors.length = 0; colliders = [];
+  clearGroup(archFloor); clearGroup(archUp); lampG.clear(); window.doors = doors;
+  // 只清掉建筑自带（旧布局 DOORS）的门，家具生成的门窗（带 userData.fid）留给 buildFurn() 管理和重建
+  for (let i = doors.length - 1; i >= 0; i--) if (!doors[i].pivot?.userData?.fid) doors.splice(i, 1);
+  colliders = [];
   const rooms = state.furniture.filter(f => f.type === 'room_rect');
 
   rooms.forEach(f => {
@@ -3436,7 +3442,8 @@ function buildArch(){
 function buildFurn(){
   clearGroup(furnG);
   for (let i = doors.length - 1; i >= 0; i--) {
-    if (doors[i].pivot?.userData?.fid) doors.splice(i, 1);
+    // userData.fid：属于家具的门窗；pivot.parent 为空：已被 clearGroup 摘下来的旧模型（双重保险）
+    if (doors[i].pivot?.userData?.fid || !doors[i].pivot?.parent) doors.splice(i, 1);
   }
   state.furniture.forEach(f => furnG.add(buildFurniture(f)));
   furnG.visible = opt.furn; selKey = null; applyGrow();
